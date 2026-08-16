@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly History - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div class="filters">
+      <input type="month" id="from-month">
+      <span style="align-self:center;color:var(--text-muted);">to</span>
+      <input type="month" id="to-month">
+      <button class="btn btn-secondary btn-sm" id="load-btn">Refresh</button>
+    </div>
+
+    <div class="card table-scroll">
+      <table>
+        <thead>
+          <tr><th>Month</th><th>Bookings</th><th>Revenue</th><th>Expenses</th><th>Profit</th><th>Withdrawals</th><th>Cash Balance</th></tr>
+        </thead>
+        <tbody id="history-rows"><tr><td colspan="7">Loading...</td></tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;">Tap a row to open that month's full report.</p>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

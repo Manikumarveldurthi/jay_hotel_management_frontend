@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div class="month-picker">
+      <button class="btn btn-secondary" style="width:auto;" id="prev-month">&larr;</button>
+      <input type="month" id="cal-month">
+      <button class="btn btn-secondary" style="width:auto;" id="next-month">&rarr;</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="summary-line"><span>Days with income recorded</span><span class="amt" id="cal-days-recorded">-</span></div>
+      <div class="summary-line total"><span>Total Revenue This Month</span><span class="amt" id="cal-month-total">-</span></div>
+    </div>
+
+    <div class="calendar-grid" id="calendar-weekdays"></div>
+    <div class="calendar-grid" id="calendar-days"></div>
+  </div>
+
+  <!-- Day detail / add-income modal -->
+  <div class="modal-backdrop" id="day-modal" style="display:none;">
+    <div class="modal">
+      <h3 id="day-modal-title">Day</h3>
+      <div id="day-existing" style="display:none;">
+        <div class="summary-line"><span>Bookings</span><span class="amt" id="day-existing-bookings">-</span></div>
+        <div class="summary-line total"><span>Revenue</span><span class="amt" id="day-existing-amount">-</span></div>
+        <p id="day-existing-notes" style="font-size:13px;color:var(--text-muted);"></p>
+      </div>
+      <form id="day-form">
+        <input type="hidden" id="day-income-id">
+        <input type="hidden" id="day-date">
+        <div class="form-group"><label>Number of Bookings</label><input type="number" id="day-bookings" min="0" required></div>
+        <div class="form-group"><label>Total Amount (₹)</label><input type="number" id="day-amount" min="0" step="0.01" required></div>
+        <div class="form-group"><label>Notes (optional)</label><input type="text" id="day-notes"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="day-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="day-save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

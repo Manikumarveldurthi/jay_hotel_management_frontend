@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lease - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div class="card">
+      <h3 style="margin-top:0;">Monthly Lease</h3>
+      <form id="lease-form">
+        <div class="form-row">
+          <div class="form-group"><label>Month</label><input type="month" id="month" required></div>
+          <div class="form-group"><label>Lease Amount (₹)</label><input type="number" id="amount" min="0" step="0.01" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Payment Date</label><input type="date" id="paymentDate"></div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status"><option value="PAID">Paid</option><option value="PENDING">Pending</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Notes</label><input type="text" id="notes"></div>
+        <button type="submit" class="btn btn-primary">Save Lease for Month</button>
+      </form>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">Saving again for the same month updates the existing lease record for that month.</p>
+    </div>
+
+    <h2 class="section-title">Lease History</h2>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Month</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="lease-rows"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/lease.js"></script>
+</body>
+</html>

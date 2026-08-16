@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div id="greeting-line" class="chip">Loading...</div>
+
+    <div class="card-grid" style="margin-bottom:10px;">
+      <div class="card stat-card neutral">
+        <div class="label">Today's Revenue</div>
+        <div class="value" id="today-revenue">-</div>
+      </div>
+      <div class="card stat-card neutral">
+        <div class="label">Today's Bookings</div>
+        <div class="value" id="today-bookings">-</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-bottom:16px;">
+      <button class="btn btn-primary" id="add-income-btn">+ Add Today's Income</button>
+      <button class="btn btn-secondary" id="add-expense-btn">+ Add Expense</button>
+    </div>
+
+    <h2 class="section-title">This Month</h2>
+    <div class="card-grid">
+      <div class="card stat-card positive"><div class="label">Revenue</div><div class="value" id="m-revenue">-</div></div>
+      <div class="card stat-card"><div class="label">Bookings</div><div class="value" id="m-bookings">-</div></div>
+      <div class="card stat-card negative"><div class="label">Expenses</div><div class="value" id="m-expenses">-</div></div>
+      <div class="card stat-card negative"><div class="label">Salaries</div><div class="value" id="m-salaries">-</div></div>
+      <div class="card stat-card negative"><div class="label">Lease</div><div class="value" id="m-lease">-</div></div>
+      <div class="card stat-card negative"><div class="label">Owner Withdrawals</div><div class="value" id="m-withdrawals">-</div></div>
+      <div class="card stat-card positive"><div class="label">Net Profit</div><div class="value" id="m-profit">-</div></div>
+      <div class="card stat-card positive"><div class="label">Available Cash</div><div class="value" id="m-cash">-</div></div>
+    </div>
+
+    <h2 class="section-title">Owner Add-on Money</h2>
+    <div class="card-grid" style="margin-bottom:16px;">
+      <div class="card stat-card neutral"><div class="label">Added This Month</div><div class="value" id="m-owner-funds">-</div></div>
+      <div class="card stat-card">
+        <div class="label">&nbsp;</div>
+        <a href="owner-funds.html" class="btn btn-secondary btn-sm" style="display:inline-block;">+ Add Owner Funds</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick add income modal -->
+  <div class="modal-backdrop" id="income-modal" style="display:none;">
+    <div class="modal">
+      <h3>Add Today's Income</h3>
+      <form id="income-form">
+        <div class="form-group"><label>Date</label><input type="date" id="qi-date" required></div>
+        <div class="form-group"><label>Number of Bookings</label><input type="number" id="qi-bookings" min="0" required></div>
+        <div class="form-group"><label>Total Amount (₹)</label><input type="number" id="qi-amount" min="0" step="0.01" required></div>
+        <div class="form-group"><label>Notes (optional)</label><input type="text" id="qi-notes"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="income-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick add expense modal -->
+  <div class="modal-backdrop" id="expense-modal" style="display:none;">
+    <div class="modal">
+      <h3>Add Expense</h3>
+      <form id="expense-form">
+        <div class="form-group"><label>Date</label><input type="date" id="qe-date" required></div>
+        <div class="form-group"><label>Category</label>
+          <select id="qe-category" required></select>
+        </div>
+        <div class="form-group"><label>Amount (₹)</label><input type="number" id="qe-amount" min="0.01" step="0.01" required></div>
+        <div class="form-group"><label>Description</label><input type="text" id="qe-description"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="expense-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

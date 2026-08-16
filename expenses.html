@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expenses - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div class="card">
+      <h3 style="margin-top:0;">Add Expense</h3>
+      <form id="expense-form">
+        <input type="hidden" id="expense-id">
+        <div class="form-row">
+          <div class="form-group"><label>Date</label><input type="date" id="date" required></div>
+          <div class="form-group"><label>Category</label><select id="category" required></select></div>
+        </div>
+        <div class="form-group"><label>Amount (₹)</label><input type="number" id="amount" min="0.01" step="0.01" required></div>
+        <div class="form-group"><label>Description</label><input type="text" id="description"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Bill/Reference No. (optional)</label><input type="text" id="billRef"></div>
+          <div class="form-group"><label>Remarks (optional)</label><input type="text" id="remarks"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="save-btn">Save Expense</button>
+      </form>
+    </div>
+
+    <h2 class="section-title">All Expenses</h2>
+    <div class="filters">
+      <input type="month" id="filter-month">
+      <select id="filter-category"><option value="">All categories</option></select>
+      <button class="btn btn-secondary btn-sm" id="clear-filters">Clear</button>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Actions</th></tr></thead>
+        <tbody id="expense-rows"><tr><td colspan="5">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/expenses.js"></script>
+</body>
+</html>

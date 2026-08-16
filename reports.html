@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Report - Hotel Accounts</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <div class="container">
+    <div class="month-picker">
+      <input type="month" id="report-month">
+      <button class="btn btn-primary" style="width:auto;" id="load-btn">View</button>
+    </div>
+
+    <div id="closed-banner" class="locked-banner" style="display:none;">
+      🔒 This month is closed. Reopen it to edit records.
+    </div>
+
+    <div id="report-content">
+      <div class="empty-state">Choose a month and tap View.</div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3 style="margin-top:0;">Downloads &amp; Month-End</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" id="download-pdf-btn">Download Monthly PDF</button>
+        <button class="btn btn-secondary" id="download-csv-btn">Export Month as CSV</button>
+        <button class="btn btn-secondary" id="download-xlsx-btn">Export Month as Excel (.xlsx)</button>
+        <button class="btn btn-secondary" id="yearly-pdf-btn">Download Yearly Summary PDF</button>
+        <button class="btn btn-danger" id="close-month-btn">Close This Month</button>
+        <button class="btn btn-secondary" id="reopen-month-btn" style="display:none;">Reopen This Month</button>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
