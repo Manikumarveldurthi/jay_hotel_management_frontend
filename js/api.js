@@ -1,8 +1,10 @@
 // Thin fetch wrapper: attaches the JWT, points at the backend, and turns
 // error responses into readable messages the UI can show directly.
-const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-  ? "https://jay-hotel-management-backend.onrender.com/api"
-  : "/api";
+const API_BASE =
+    (window.location.hostname === "localhost" ||
+     window.location.hostname === "127.0.0.1")
+        ? "http://localhost:8080/api"
+        : "https://jay-hotel-management-backend.onrender.com/api";
 
 function getToken() {
   return localStorage.getItem("hotel_token");
